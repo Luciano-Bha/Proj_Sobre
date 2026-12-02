@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import ContactButton from '../components/ContactButton';
 import FormacaoModal from '../components/FormacaoModal';
@@ -13,6 +13,45 @@ export default function Home() {
   const [isFormacaoModalOpen, setIsFormacaoModalOpen] = useState(false);
   const [isContabilidadeCartorialModalOpen, setIsContabilidadeCartorialModalOpen] = useState(false);
   const [isSoftwareModalOpen, setIsSoftwareModalOpen] = useState(false);
+
+  // Botão "voltar" do celular: fecha a janela aberta ou sobe para o início;
+  // só sai da página quando já estiver no início.
+  const modaisRef = useRef({ algumAberto: false });
+  modaisRef.current.algumAberto = isFormacaoModalOpen || isContabilidadeCartorialModalOpen || isSoftwareModalOpen;
+
+  useEffect(() => {
+    const GUARDA = { guardaVoltar: true };
+    window.history.pushState(GUARDA, '', window.location.href);
+
+    const fecharModais = () => {
+      setIsFormacaoModalOpen(false);
+      setIsContabilidadeCartorialModalOpen(false);
+      setIsSoftwareModalOpen(false);
+    };
+
+    const aoVoltar = (e) => {
+      const naGuarda = e.state && e.state.guardaVoltar;
+      const precisaAgir = modaisRef.current.algumAberto || window.scrollY > 100;
+
+      if (precisaAgir) {
+        if (modaisRef.current.algumAberto) {
+          fecharModais();
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        if (!naGuarda) {
+          window.history.pushState(GUARDA, '', window.location.href);
+        }
+      } else if (!naGuarda) {
+        // Já está no início e sem janela aberta: sai da página.
+        window.removeEventListener('popstate', aoVoltar);
+        window.history.back();
+      }
+    };
+
+    window.addEventListener('popstate', aoVoltar);
+    return () => window.removeEventListener('popstate', aoVoltar);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
