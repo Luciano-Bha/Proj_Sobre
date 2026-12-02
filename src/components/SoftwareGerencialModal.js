@@ -2,39 +2,39 @@ import React from 'react';
 
 const fonte = 'Inter, Arial, sans-serif';
 
-const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao, itens }) => (
+const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao, itens, m }) => (
   <div style={{
-    marginBottom: '32px',
-    padding: '32px',
+    marginBottom: m ? '12px' : '32px',
+    padding: m ? '14px' : '32px',
     background: fundo,
-    borderRadius: '20px',
+    borderRadius: m ? '14px' : '20px',
     border: `1px solid ${borda}`
   }}>
-    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '20px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', marginBottom: m ? '8px' : '20px' }}>
       <div style={{
-        fontSize: '32px',
-        marginRight: '16px',
-        padding: '16px',
+        fontSize: m ? '20px' : '32px',
+        marginRight: m ? '10px' : '16px',
+        padding: m ? '8px' : '16px',
         background: gradiente,
-        borderRadius: '16px',
+        borderRadius: m ? '10px' : '16px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
       }}>
         {icone}
       </div>
-      <h3 style={{ fontSize: '22px', fontWeight: '700', color: cor, fontFamily: fonte, margin: 0 }}>
+      <h3 style={{ fontSize: m ? '16px' : '22px', fontWeight: '700', color: cor, fontFamily: fonte, margin: 0, lineHeight: 1.25 }}>
         {titulo}
       </h3>
     </div>
 
     {descricao && (
       <p style={{
-        fontSize: '16px',
+        fontSize: m ? '13px' : '16px',
         color: '#e2e8f0',
-        lineHeight: '1.7',
+        lineHeight: m ? '1.45' : '1.7',
         fontFamily: fonte,
-        margin: itens ? '0 0 20px 0' : 0
+        margin: itens ? (m ? '0 0 10px 0' : '0 0 20px 0') : 0
       }}>
         {descricao}
       </p>
@@ -43,21 +43,22 @@ const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao, itens
     {itens && (
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-        gap: '12px'
+        gridTemplateColumns: m ? '1fr 1fr' : 'repeat(auto-fit, minmax(240px, 1fr))',
+        gap: m ? '6px' : '12px'
       }}>
         {itens.map((item, i) => (
           <div key={i} style={{
+            gridColumn: m && item.largo ? '1 / -1' : 'auto',
             display: 'flex',
             alignItems: 'flex-start',
-            gap: '10px',
-            padding: '14px 16px',
+            gap: m ? '6px' : '10px',
+            padding: m ? '8px' : '14px 16px',
             background: 'rgba(255, 255, 255, 0.04)',
-            borderRadius: '12px',
+            borderRadius: m ? '10px' : '12px',
             border: '1px solid rgba(255, 255, 255, 0.08)'
           }}>
-            <span style={{ fontSize: '20px', lineHeight: '1.4' }}>{item.icone}</span>
-            <span style={{ fontSize: '15px', color: '#e2e8f0', lineHeight: '1.5', fontFamily: fonte }}>
+            <span style={{ fontSize: m ? '15px' : '20px', lineHeight: '1.4' }}>{item.icone}</span>
+            <span style={{ fontSize: m ? '12px' : '15px', color: '#e2e8f0', lineHeight: m ? '1.3' : '1.5', fontFamily: fonte }}>
               {item.texto}
             </span>
           </div>
@@ -69,15 +70,16 @@ const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao, itens
 
 const SoftwareGerencialModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
+  const m = typeof window !== 'undefined' && window.innerWidth < 768;
 
   const gestaoRural = [
     { icone: '📤', texto: 'Contas a pagar' },
     { icone: '📥', texto: 'Contas a receber' },
     { icone: '🔄', texto: 'Integração com o caixa' },
     { icone: '📒', texto: 'Livro Caixa' },
-    { icone: '🏛️', texto: 'Geração do arquivo do Livro Caixa Digital do Produtor Rural (LCDPR) para a Receita Federal' },
-    { icone: '📈', texto: 'DRE – Demonstrativo do Resultado do Exercício' },
-    { icone: '⚖️', texto: 'Demonstrativo comparando o gerencial, o fiscal e o particular' }
+    { icone: '🏛️', texto: 'Geração do arquivo do Livro Caixa Digital do Produtor Rural (LCDPR) para a Receita Federal', largo: true },
+    { icone: '📈', texto: 'DRE – Demonstrativo do Resultado' },
+    { icone: '⚖️', texto: 'Demonstrativo comparando o gerencial, o fiscal e o particular', largo: true }
   ];
 
   return (
@@ -94,7 +96,7 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 10000,
-        padding: '20px',
+        padding: m ? '0' : '20px',
         animation: 'fadeIn 0.3s ease-out'
       }}
       onClick={onClose}
@@ -103,11 +105,12 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
         style={{
           background: 'linear-gradient(135deg, rgba(15, 15, 35, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%)',
           backdropFilter: 'blur(20px)',
-          borderRadius: '24px',
-          padding: '40px',
+          borderRadius: m ? '0' : '24px',
+          padding: m ? '16px 14px' : '40px',
           maxWidth: '900px',
           width: '100%',
-          maxHeight: '85vh',
+          height: m ? '100dvh' : 'auto',
+          maxHeight: m ? '100dvh' : '85vh',
           overflowY: 'auto',
           border: '1px solid rgba(255, 255, 255, 0.1)',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
@@ -121,13 +124,13 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
           onClick={onClose}
           style={{
             position: 'absolute',
-            top: '20px',
-            right: '20px',
+            top: m ? '10px' : '20px',
+            right: m ? '10px' : '20px',
             background: 'rgba(255, 255, 255, 0.1)',
             border: 'none',
             borderRadius: '50%',
-            width: '40px',
-            height: '40px',
+            width: m ? '34px' : '40px',
+            height: m ? '34px' : '40px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -149,13 +152,14 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
         </button>
 
         {/* Título */}
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div style={{ fontSize: '48px', marginBottom: '16px' }}>💻</div>
+        <div style={{ textAlign: 'center', marginBottom: m ? '12px' : '40px', padding: m ? '0 30px' : 0 }}>
+          <div style={{ fontSize: m ? '26px' : '48px', marginBottom: m ? '4px' : '16px' }}>💻</div>
           <h2 style={{
-            fontSize: '2.2rem',
+            fontSize: m ? '1.15rem' : '2.2rem',
+            lineHeight: 1.2,
             fontWeight: '800',
             color: '#ffffff',
-            marginBottom: '8px',
+            marginBottom: m ? '6px' : '8px',
             fontFamily: fonte,
             background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
             WebkitBackgroundClip: 'text',
@@ -164,8 +168,8 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
             Desenvolvimento de Software para Área Gerencial
           </h2>
           <div style={{
-            width: '120px',
-            height: '4px',
+            width: m ? '70px' : '120px',
+            height: m ? '3px' : '4px',
             background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
             margin: '0 auto',
             borderRadius: '2px'
@@ -181,6 +185,7 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
           borda="rgba(16, 185, 129, 0.2)"
           descricao="Sistema completo para a gestão financeira das fazendas, do lançamento no caixa até os relatórios exigidos pela Receita Federal."
           itens={gestaoRural}
+          m={m}
         />
 
         <Projeto
@@ -191,6 +196,7 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
           fundo="rgba(139, 92, 246, 0.1)"
           borda="rgba(139, 92, 246, 0.2)"
           descricao="Emissão pelo Padrão Nacional, com certificado digital A1."
+          m={m}
         />
       </div>
 
