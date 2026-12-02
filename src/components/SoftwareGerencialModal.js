@@ -2,7 +2,9 @@ import React from 'react';
 
 const fonte = 'Inter, Arial, sans-serif';
 
-const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao, itens, m }) => (
+const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao: descricaoTela, descricaoCelular, itens, m }) => {
+  const descricao = m && descricaoCelular !== undefined ? descricaoCelular : descricaoTela;
+  return (
   <div style={{
     marginBottom: m ? '12px' : '32px',
     padding: m ? '14px' : '32px',
@@ -66,7 +68,8 @@ const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao, itens
       </div>
     )}
   </div>
-);
+  );
+};
 
 const SoftwareGerencialModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
@@ -80,6 +83,14 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
     { icone: '🏛️', texto: 'Geração do arquivo do Livro Caixa Digital do Produtor Rural (LCDPR) para a Receita Federal', largo: true },
     { icone: '📈', texto: 'DRE – Demonstrativo do Resultado' },
     { icone: '⚖️', texto: 'Demonstrativo comparando o gerencial, o fiscal e o particular', largo: true }
+  ];
+
+  const holding = [
+    { icone: '👨‍👩‍👧', texto: 'Holding familiar' },
+    { icone: '🏢', texto: 'Holding imobiliária' },
+    { icone: '🏠', texto: 'Imóveis e bens móveis' },
+    { icone: '⚖️', texto: 'Segurança jurídica e legal' },
+    { icone: '🔑', texto: 'Controle total nas mãos do empresário, sem depender de terceiros', largo: true }
   ];
 
   return (
@@ -184,7 +195,21 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
           fundo="rgba(16, 185, 129, 0.1)"
           borda="rgba(16, 185, 129, 0.2)"
           descricao="Sistema completo para a gestão financeira das fazendas, do lançamento no caixa até os relatórios exigidos pela Receita Federal."
+          descricaoCelular=""
           itens={gestaoRural}
+          m={m}
+        />
+
+        <Projeto
+          icone="🏛️"
+          titulo="Gestão de Holding"
+          cor="#f59e0b"
+          gradiente="linear-gradient(135deg, #f59e0b, #ef4444)"
+          fundo="rgba(245, 158, 11, 0.1)"
+          borda="rgba(245, 158, 11, 0.2)"
+          descricao="Dá segurança ao empresário quanto ao seu patrimônio, às leis, aos imóveis e aos bens móveis, para que ele tenha todo o controle em suas mãos, independente de terceiros."
+          descricaoCelular="Segurança do patrimônio do empresário, com todo o controle em suas mãos."
+          itens={holding}
           m={m}
         />
 

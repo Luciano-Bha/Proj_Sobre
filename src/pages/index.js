@@ -116,7 +116,7 @@ export default function Home() {
     {
       name: "Desenvolvimento de Software para área gerencial",
       icon: "💻",
-      description: "Sistemas de gestão rural e emissão de nota fiscal",
+      description: "Sistemas de gestão rural, holding e emissão de nota fiscal",
       isClickable: true,
       modal: "software"
     },
