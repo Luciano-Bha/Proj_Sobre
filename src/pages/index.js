@@ -6,6 +6,7 @@ import FormacaoModal from '../components/FormacaoModal';
 import ContabilidadeCartorialModal from '../components/ContabilidadeCartorialModal';
 import SoftwareGerencialModal from '../components/SoftwareGerencialModal';
 import Logo from '../components/Logo';
+import MobileHome from '../components/MobileHome';
 
 export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -13,11 +14,13 @@ export default function Home() {
   const [isFormacaoModalOpen, setIsFormacaoModalOpen] = useState(false);
   const [isContabilidadeCartorialModalOpen, setIsContabilidadeCartorialModalOpen] = useState(false);
   const [isSoftwareModalOpen, setIsSoftwareModalOpen] = useState(false);
+  const [abaCelular, setAbaCelular] = useState('inicio');
 
   // Botão "voltar" do celular: fecha a janela aberta ou sobe para o início;
   // só sai da página quando já estiver no início.
   const modaisRef = useRef({ algumAberto: false });
   modaisRef.current.algumAberto = isFormacaoModalOpen || isContabilidadeCartorialModalOpen || isSoftwareModalOpen;
+  modaisRef.current.abaCelular = abaCelular;
 
   useEffect(() => {
     const GUARDA = { guardaVoltar: true };
@@ -31,11 +34,14 @@ export default function Home() {
 
     const aoVoltar = (e) => {
       const naGuarda = e.state && e.state.guardaVoltar;
-      const precisaAgir = modaisRef.current.algumAberto || window.scrollY > 100;
+      const foraDoInicio = modaisRef.current.abaCelular !== 'inicio' && window.innerWidth < 768;
+      const precisaAgir = modaisRef.current.algumAberto || foraDoInicio || window.scrollY > 100;
 
       if (precisaAgir) {
         if (modaisRef.current.algumAberto) {
           fecharModais();
+        } else if (foraDoInicio) {
+          setAbaCelular('inicio');
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -151,6 +157,7 @@ export default function Home() {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
       </Head>
 
+      <div className="so-desktop">
       {/* Cursor personalizado */}
       <div
         style={{
@@ -679,6 +686,31 @@ export default function Home() {
           </div>
         </footer>
       </div>
+      </div>
+
+      {/* Layout exclusivo para celular */}
+      <div className="so-mobile">
+        <MobileHome
+          contadorInfo={contadorInfo}
+          servicos={servicos}
+          aba={abaCelular}
+          setAba={setAbaCelular}
+          onAbrirServico={(s) => (s.modal === 'software' ? setIsSoftwareModalOpen(true) : setIsContabilidadeCartorialModalOpen(true))}
+          onWhatsApp={() => {
+            const fone = '55' + contadorInfo.celular.replace(/\D/g, '');
+            const msg = encodeURIComponent('Olá! Gostaria de saber mais sobre os serviços de contabilidade digital.');
+            window.open(`https://wa.me/${fone}?text=${msg}`, '_blank');
+          }}
+        />
+      </div>
+
+      <style jsx global>{`
+        .so-mobile { display: none; }
+        @media (max-width: 767px) {
+          .so-desktop { display: none; }
+          .so-mobile { display: block; }
+        }
+      `}</style>
 
       {/* Modal de Formação */}
       <FormacaoModal
