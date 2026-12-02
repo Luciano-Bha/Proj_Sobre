@@ -25,7 +25,12 @@ const FormacaoModal = ({ isOpen, onClose }) => {
         instituicao: "Faculdade do Sul de Mato Grosso, CESUR",
         ano: "2005/2006"
       }
-    ]
+    ],
+    tecnico: {
+      titulo: "Técnico em Contabilidade",
+      instituicao: "Colégio Armstrong – Minas Gerais",
+      ano: "Concluído em 23/12/1994"
+    }
   };
 
   return (
@@ -314,6 +319,64 @@ const FormacaoModal = ({ isOpen, onClose }) => {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* Curso Técnico */}
+        <div style={{
+          marginTop: '32px',
+          padding: '24px',
+          background: 'rgba(16, 185, 129, 0.1)',
+          borderRadius: '16px',
+          border: '1px solid rgba(16, 185, 129, 0.2)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
+            <div style={{
+              fontSize: '24px',
+              marginRight: '12px',
+              padding: '12px',
+              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+              borderRadius: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              📊
+            </div>
+            <h3 style={{
+              fontSize: '20px',
+              fontWeight: '700',
+              color: '#10b981',
+              fontFamily: 'Inter, Arial, sans-serif',
+              margin: 0
+            }}>
+              Curso Técnico
+            </h3>
+          </div>
+          <h4 style={{
+            fontSize: '18px',
+            fontWeight: '600',
+            color: '#ffffff',
+            marginBottom: '8px',
+            fontFamily: 'Inter, Arial, sans-serif'
+          }}>
+            {formacaoData.tecnico.titulo}
+          </h4>
+          <p style={{
+            fontSize: '16px',
+            color: '#94a3b8',
+            marginBottom: '4px',
+            fontFamily: 'Inter, Arial, sans-serif'
+          }}>
+            {formacaoData.tecnico.instituicao}
+          </p>
+          <p style={{
+            fontSize: '14px',
+            color: '#10b981',
+            fontWeight: '600',
+            fontFamily: 'Inter, Arial, sans-serif'
+          }}>
+            {formacaoData.tecnico.ano}
+          </p>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import ContactButton from '../components/ContactButton';
 import FormacaoModal from '../components/FormacaoModal';
 import ContabilidadeCartorialModal from '../components/ContabilidadeCartorialModal';
+import Logo from '../components/Logo';
 
 export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -95,6 +96,15 @@ export default function Home() {
         <meta name="description" content="Transformando sua empresa, utilizando a contabilidade digital" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* Cartão de visita na prévia do WhatsApp */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://proj-sobre.vercel.app/" />
+        <meta property="og:title" content="Luciano Alvarenga - Contador" />
+        <meta property="og:description" content="Toque para ver meu currículo e meus serviços - Marca Contábil, Rondonópolis-MT" />
+        <meta property="og:image" content="https://proj-sobre.vercel.app/cartao-whatsapp.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
       </Head>
 
@@ -172,22 +182,8 @@ export default function Home() {
               opacity: isVisible.hero ? 1 : 0,
               transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)',
             }}>
-              {/* Título da Empresa */}
-              <div style={{
-                fontSize: 'clamp(2.5rem, 6vw, 5rem)',
-                fontWeight: '900',
-                marginBottom: '40px',
-                lineHeight: '1.1',
-                background: 'linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #8b5cf6 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                fontFamily: 'Inter, Arial, sans-serif',
-                letterSpacing: '-2px',
-                textShadow: '0 0 40px rgba(59, 130, 246, 0.3)'
-              }}>
-                Marca Contábil
-              </div>
+              {/* Logo da Empresa */}
+              <Logo />
 
               <h1 style={{
                 fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
@@ -623,12 +619,12 @@ export default function Home() {
         }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
             <p style={{
-              fontSize: '18px',
+              fontSize: '18px' ,
               marginBottom: '12px',
               fontFamily: 'Inter, Arial, sans-serif',
               fontWeight: '500'
             }}>
-              &copy; 2024 Marca Contábil. Todos os direitos reservados.
+              &copy; 2025 Marca Contábil. Todos os direitos reservados.
             </p>
             <p style={{
               color: '#94a3b8',
