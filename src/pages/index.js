@@ -7,6 +7,7 @@ import ContabilidadeCartorialModal from '../components/ContabilidadeCartorialMod
 import SoftwareGerencialModal from '../components/SoftwareGerencialModal';
 import Logo from '../components/Logo';
 import MobileHome from '../components/MobileHome';
+import GestaoGadoModal from '../components/GestaoGadoModal';
 
 export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -14,12 +15,13 @@ export default function Home() {
   const [isFormacaoModalOpen, setIsFormacaoModalOpen] = useState(false);
   const [isContabilidadeCartorialModalOpen, setIsContabilidadeCartorialModalOpen] = useState(false);
   const [isSoftwareModalOpen, setIsSoftwareModalOpen] = useState(false);
+  const [isGadoModalOpen, setIsGadoModalOpen] = useState(false);
   const [abaCelular, setAbaCelular] = useState('inicio');
 
   // Botão "voltar" do celular: fecha a janela aberta ou sobe para o início;
   // só sai da página quando já estiver no início.
   const modaisRef = useRef({ algumAberto: false });
-  modaisRef.current.algumAberto = isFormacaoModalOpen || isContabilidadeCartorialModalOpen || isSoftwareModalOpen;
+  modaisRef.current.algumAberto = isFormacaoModalOpen || isContabilidadeCartorialModalOpen || isSoftwareModalOpen || isGadoModalOpen;
   modaisRef.current.abaCelular = abaCelular;
 
   useEffect(() => {
@@ -30,6 +32,7 @@ export default function Home() {
       setIsFormacaoModalOpen(false);
       setIsContabilidadeCartorialModalOpen(false);
       setIsSoftwareModalOpen(false);
+      setIsGadoModalOpen(false);
     };
 
     const aoVoltar = (e) => {
@@ -127,8 +130,9 @@ export default function Home() {
     {
       name: "Gestão Gado",
       icon: "🐄",
-      description: "Controle e gestão do seu rebanho",
-      isClickable: false
+      description: "Controle de animais com relatórios completos",
+      isClickable: true,
+      modal: "gado"
     },
     {
       name: "Gestão Financeira",
@@ -137,6 +141,12 @@ export default function Home() {
       isClickable: false
     }
   ];
+
+  const abrirServico = (s) => {
+    if (s.modal === 'software') setIsSoftwareModalOpen(true);
+    else if (s.modal === 'gado') setIsGadoModalOpen(true);
+    else setIsContabilidadeCartorialModalOpen(true);
+  };
 
   return (
     <>
@@ -517,7 +527,7 @@ export default function Home() {
                     opacity: isVisible.servicos ? 1 : 0,
                     transitionDelay: `${index * 0.1}s`
                   }}
-                  onClick={servico.isClickable ? () => (servico.modal === 'software' ? setIsSoftwareModalOpen(true) : setIsContabilidadeCartorialModalOpen(true)) : undefined}
+                  onClick={servico.isClickable ? () => abrirServico(servico) : undefined}
                   onMouseEnter={(e) => {
                     if (servico.isClickable) {
                       e.currentTarget.style.transform = 'translateY(-12px) scale(1.05)';
@@ -695,7 +705,7 @@ export default function Home() {
           servicos={servicos}
           aba={abaCelular}
           setAba={setAbaCelular}
-          onAbrirServico={(s) => (s.modal === 'software' ? setIsSoftwareModalOpen(true) : setIsContabilidadeCartorialModalOpen(true))}
+          onAbrirServico={abrirServico}
           onWhatsApp={() => {
             const fone = '55' + contadorInfo.celular.replace(/\D/g, '');
             const msg = encodeURIComponent('Olá! Gostaria de saber mais sobre os serviços de contabilidade digital.');
@@ -728,6 +738,12 @@ export default function Home() {
       <SoftwareGerencialModal
         isOpen={isSoftwareModalOpen}
         onClose={() => setIsSoftwareModalOpen(false)}
+      />
+
+      {/* Modal de Gestão de Gado */}
+      <GestaoGadoModal
+        isOpen={isGadoModalOpen}
+        onClose={() => setIsGadoModalOpen(false)}
       />
 
       <style jsx>{`
