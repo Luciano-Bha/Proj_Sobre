@@ -6,7 +6,7 @@ const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao: descr
   const descricao = m && descricaoCelular !== undefined ? descricaoCelular : descricaoTela;
   return (
   <div style={{
-    marginBottom: m ? '12px' : '32px',
+    marginBottom: m ? '10px' : '32px',
     padding: m ? '14px' : '32px',
     background: fundo,
     borderRadius: m ? '14px' : '20px',
@@ -48,9 +48,9 @@ const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao: descr
         gridTemplateColumns: m ? '1fr 1fr' : 'repeat(auto-fit, minmax(240px, 1fr))',
         gap: m ? '6px' : '12px'
       }}>
-        {itens.map((item, i) => (
+        {itens.filter((item) => !(m && item.soTela)).map((item, i) => (
           <div key={i} style={{
-            gridColumn: m && item.largo ? '1 / -1' : 'auto',
+            gridColumn: m && item.largo && !item.textoCelular ? '1 / -1' : 'auto',
             display: 'flex',
             alignItems: 'flex-start',
             gap: m ? '6px' : '10px',
@@ -61,7 +61,7 @@ const Projeto = ({ icone, titulo, cor, gradiente, fundo, borda, descricao: descr
           }}>
             <span style={{ fontSize: m ? '15px' : '20px', lineHeight: '1.4' }}>{item.icone}</span>
             <span style={{ fontSize: m ? '12px' : '15px', color: '#e2e8f0', lineHeight: m ? '1.3' : '1.5', fontFamily: fonte }}>
-              {item.texto}
+              {m && item.textoCelular ? item.textoCelular : item.texto}
             </span>
           </div>
         ))}
@@ -78,19 +78,19 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
   const gestaoRural = [
     { icone: '📤', texto: 'Contas a pagar' },
     { icone: '📥', texto: 'Contas a receber' },
-    { icone: '🔄', texto: 'Integração com o caixa' },
+    { icone: '🔄', texto: 'Integração com o caixa', textoCelular: 'Integração com caixa' },
     { icone: '📒', texto: 'Livro Caixa' },
-    { icone: '🏛️', texto: 'Geração do arquivo do Livro Caixa Digital do Produtor Rural (LCDPR) para a Receita Federal', largo: true },
-    { icone: '📈', texto: 'DRE – Demonstrativo do Resultado' },
-    { icone: '⚖️', texto: 'Demonstrativo comparando o gerencial, o fiscal e o particular', largo: true }
+    { icone: '🏛️', texto: 'Geração do arquivo do Livro Caixa Digital do Produtor Rural (LCDPR) para a Receita Federal', largo: true, textoCelular: 'Arquivo LCDPR (Receita)' },
+    { icone: '📈', texto: 'DRE – Demonstrativo do Resultado', textoCelular: 'DRE' },
+    { icone: '⚖️', texto: 'Demonstrativo comparando o gerencial, o fiscal e o particular', largo: true, textoCelular: 'Gerencial x fiscal x particular' }
   ];
 
   const holding = [
     { icone: '👨‍👩‍👧', texto: 'Holding familiar' },
     { icone: '🏢', texto: 'Holding imobiliária' },
-    { icone: '🏠', texto: 'Imóveis e bens móveis' },
-    { icone: '⚖️', texto: 'Segurança jurídica e legal' },
-    { icone: '🔑', texto: 'Controle total nas mãos do empresário, sem depender de terceiros', largo: true }
+    { icone: '🏠', texto: 'Imóveis e bens móveis', textoCelular: 'Imóveis e móveis' },
+    { icone: '⚖️', texto: 'Segurança jurídica e legal', textoCelular: 'Segurança jurídica' },
+    { icone: '🔑', texto: 'Controle total nas mãos do empresário, sem depender de terceiros', largo: true, soTela: true }
   ];
 
   return (
