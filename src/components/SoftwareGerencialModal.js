@@ -207,8 +207,8 @@ const SoftwareGerencialModal = ({ isOpen, onClose }) => {
           gradiente="linear-gradient(135deg, #f59e0b, #ef4444)"
           fundo="rgba(245, 158, 11, 0.1)"
           borda="rgba(245, 158, 11, 0.2)"
-          descricao="Dá segurança ao empresário quanto ao seu patrimônio, às leis, aos imóveis e aos bens móveis, para que ele tenha todo o controle em suas mãos, independente de terceiros."
-          descricaoCelular="Segurança do patrimônio do empresário, com todo o controle em suas mãos."
+          descricao="Solução para a gestão de holdings familiares e imobiliárias, que garante ao empresário segurança patrimonial e jurídica sobre seus bens imóveis e móveis, com controle total do patrimônio e independência de terceiros."
+          descricaoCelular="Segurança patrimonial e jurídica, com controle total nas mãos do empresário."
           itens={holding}
           m={m}
         />
