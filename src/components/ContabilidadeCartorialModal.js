@@ -1,7 +1,168 @@
 import React from 'react';
 
+// ---------- Versão compacta para celular (cabe em uma tela) ----------
+const fonteC = 'Inter, Arial, sans-serif';
+
+const BlocoC = ({ icone, titulo, cor, gradiente, fundo, borda, texto, children }) => (
+  <div style={{
+    marginBottom: '10px',
+    padding: '12px',
+    background: fundo,
+    borderRadius: '14px',
+    border: `1px solid ${borda}`
+  }}>
+    <div style={{ display: 'flex', alignItems: 'center', marginBottom: texto || children ? '8px' : 0 }}>
+      <div style={{
+        fontSize: '18px',
+        marginRight: '10px',
+        padding: '7px',
+        background: gradiente,
+        borderRadius: '10px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}>
+        {icone}
+      </div>
+      <h3 style={{ fontSize: '15px', fontWeight: '700', color: cor, fontFamily: fonteC, margin: 0, lineHeight: 1.25 }}>
+        {titulo}
+      </h3>
+    </div>
+    {texto && (
+      <p style={{ fontSize: '12.5px', color: '#e2e8f0', lineHeight: 1.45, fontFamily: fonteC, margin: children ? '0 0 8px 0' : 0 }}>
+        {texto}
+      </p>
+    )}
+    {children}
+  </div>
+);
+
+const ItemC = ({ icone, texto, destaque }) => (
+  <div style={{
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '6px',
+    padding: '7px 8px',
+    background: 'rgba(255, 255, 255, 0.04)',
+    borderRadius: '10px',
+    border: '1px solid rgba(255, 255, 255, 0.08)'
+  }}>
+    <span style={{ fontSize: '14px', lineHeight: 1.35 }}>{icone}</span>
+    <span style={{ fontSize: '12px', color: '#e2e8f0', lineHeight: 1.3, fontFamily: fonteC }}>
+      {destaque && <strong style={{ color: '#ffffff' }}>{destaque} </strong>}
+      {texto}
+    </span>
+  </div>
+);
+
+const CartorialCelular = ({ onClose }) => (
+  <div
+    style={{
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: 'rgba(0, 0, 0, 0.8)',
+      zIndex: 10000
+    }}
+    onClick={onClose}
+  >
+    <div
+      style={{
+        background: 'linear-gradient(135deg, rgba(15, 15, 35, 0.98) 0%, rgba(26, 26, 46, 0.98) 100%)',
+        height: '100dvh',
+        overflowY: 'auto',
+        padding: '16px 14px',
+        position: 'relative'
+      }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        onClick={onClose}
+        style={{
+          position: 'absolute',
+          top: '10px',
+          right: '10px',
+          background: 'rgba(255, 255, 255, 0.1)',
+          border: 'none',
+          borderRadius: '50%',
+          width: '34px',
+          height: '34px',
+          color: '#ffffff',
+          fontSize: '20px'
+        }}
+      >
+        ×
+      </button>
+
+      <div style={{ textAlign: 'center', marginBottom: '12px', padding: '0 30px' }}>
+        <div style={{ fontSize: '26px', marginBottom: '4px' }}>📋</div>
+        <h2 style={{
+          fontSize: '1.25rem',
+          lineHeight: 1.2,
+          fontWeight: '800',
+          fontFamily: fonteC,
+          margin: '0 0 6px 0',
+          background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent'
+        }}>
+          Contabilidade Cartorial
+        </h2>
+        <div style={{ width: '70px', height: '3px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', margin: '0 auto', borderRadius: '2px' }} />
+      </div>
+
+      <BlocoC
+        icone="⭐"
+        titulo="Mais de 20 anos em atividade cartorial"
+        cor="#3b82f6"
+        gradiente="linear-gradient(135deg, #3b82f6, #8b5cf6)"
+        fundo="rgba(59, 130, 246, 0.1)"
+        borda="rgba(59, 130, 246, 0.2)"
+        texto="Conhecimento profundo das rotinas, normas e desafios do setor, com foco na segurança dos processos contábeis e fiscais dos tabeliães."
+      />
+
+      <BlocoC
+        icone="💻"
+        titulo="Sistema contábil completo para cartórios"
+        cor="#8b5cf6"
+        gradiente="linear-gradient(135deg, #8b5cf6, #06b6d4)"
+        fundo="rgba(139, 92, 246, 0.1)"
+        borda="rgba(139, 92, 246, 0.2)"
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <ItemC icone="🔗" destaque="Integração com o e-CAC:" texto="Carnê-Leão, ISSQN e outras obrigações geradas e enviadas no prazo." />
+          <ItemC icone="🛡️" destaque="Segurança:" texto="escrituração correta dos atos, sem inconsistências e com menos risco de multas." />
+          <ItemC icone="📊" destaque="Relatórios:" texto="fecham com as exigências do Tribunal de Contas e da Receita Federal." />
+        </div>
+      </BlocoC>
+
+      <BlocoC
+        icone="🎯"
+        titulo="Benefícios"
+        cor="#22c55e"
+        gradiente="linear-gradient(135deg, #22c55e, #16a34a)"
+        fundo="rgba(34, 197, 94, 0.1)"
+        borda="rgba(34, 197, 94, 0.2)"
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <ItemC icone="✅" destaque="Confiança:" texto="contabilidade em dia e conforme a legislação." />
+          <ItemC icone="⚡" destaque="Eficiência:" texto="menos trabalho manual e burocracia." />
+          <ItemC icone="🔍" destaque="Transparência:" texto="prestação de contas simples com os órgãos fiscalizadores." />
+        </div>
+      </BlocoC>
+    </div>
+  </div>
+);
+// ---------- fim da versão para celular ----------
+
+
 const ContabilidadeCartorialModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
+  if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    return <CartorialCelular onClose={onClose} />;
+  }
 
   return (
     <div 
