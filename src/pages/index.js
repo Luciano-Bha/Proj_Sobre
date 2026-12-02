@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import ContactButton from '../components/ContactButton';
 import FormacaoModal from '../components/FormacaoModal';
 import ContabilidadeCartorialModal from '../components/ContabilidadeCartorialModal';
+import SoftwareGerencialModal from '../components/SoftwareGerencialModal';
 import Logo from '../components/Logo';
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
   const [isVisible, setIsVisible] = useState({});
   const [isFormacaoModalOpen, setIsFormacaoModalOpen] = useState(false);
   const [isContabilidadeCartorialModalOpen, setIsContabilidadeCartorialModalOpen] = useState(false);
+  const [isSoftwareModalOpen, setIsSoftwareModalOpen] = useState(false);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -66,14 +68,16 @@ export default function Home() {
     {
       name: "Desenvolvimento de Software para área gerencial",
       icon: "💻",
-      description: "Soluções tecnológicas personalizadas",
-      isClickable: false
+      description: "Sistemas de gestão rural e emissão de nota fiscal",
+      isClickable: true,
+      modal: "software"
     },
     {
       name: "Contabilidade Cartorial",
       icon: "📋",
       description: "Serviços cartoriais especializados",
-      isClickable: true
+      isClickable: true,
+      modal: "cartorial"
     },
     {
       name: "Gestão Gado",
@@ -467,7 +471,7 @@ export default function Home() {
                     opacity: isVisible.servicos ? 1 : 0,
                     transitionDelay: `${index * 0.1}s`
                   }}
-                  onClick={servico.isClickable ? () => setIsContabilidadeCartorialModalOpen(true) : undefined}
+                  onClick={servico.isClickable ? () => (servico.modal === 'software' ? setIsSoftwareModalOpen(true) : setIsContabilidadeCartorialModalOpen(true)) : undefined}
                   onMouseEnter={(e) => {
                     if (servico.isClickable) {
                       e.currentTarget.style.transform = 'translateY(-12px) scale(1.05)';
@@ -647,6 +651,12 @@ export default function Home() {
       <ContabilidadeCartorialModal
         isOpen={isContabilidadeCartorialModalOpen}
         onClose={() => setIsContabilidadeCartorialModalOpen(false)}
+      />
+
+      {/* Modal de Desenvolvimento de Software */}
+      <SoftwareGerencialModal
+        isOpen={isSoftwareModalOpen}
+        onClose={() => setIsSoftwareModalOpen(false)}
       />
 
       <style jsx>{`
