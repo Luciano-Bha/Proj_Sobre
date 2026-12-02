@@ -21,26 +21,6 @@ const Logo = () => {
         maxWidth: '500px',
         width: '100%'
       }}>
-        {/* Imagem do Logo */}
-        <div style={{
-          marginTop: '-60px',
-          marginBottom: '-100px',
-          display: 'flex',
-          justifyContent: 'center'
-        }}>
-          <img
-            src="/logo_BHA.png"
-            alt="Marca Contábil - Assessoria"
-            style={{
-              maxWidth: '350px',
-              width: '100%',
-              height: 'auto',
-              filter: 'drop-shadow(0 0 20px rgba(59, 130, 246, 0.3))',
-              transition: 'all 0.3s ease'
-            }}
-          />
-        </div>
-
         {/* Nome da Empresa */}
         <h1 style={{
           fontSize: 'clamp(2rem, 4vw, 2.8rem)',
